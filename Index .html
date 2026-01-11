@@ -1,0 +1,139 @@
+// ============ Task 1 ============
+// Basic variables
+
+let studentName: string = "Laiba";
+let studentAge: number = 21;
+let enrolled: boolean = true;
+
+console.log("Student Name =", studentName);
+console.log("Student Age =", studentAge);
+console.log("Enrolled Status =", enrolled);
+
+// any and unknown example
+let tempData: any = "TypeScript";
+let safeValue: unknown = 500;
+
+console.log("Any value:", tempData);
+console.log("Unknown value:", safeValue);
+
+// Add function
+function sumNumbers(x: number, y: number): number {
+    return x + y;
+}
+
+console.log("Sum =", sumNumbers(15, 25));
+
+// Function with formatted output
+function showStudentInfo(name: string, age: number): string {
+    return `Student Name: ${name} | Age: ${age}`;
+}
+
+console.log(showStudentInfo("Laiba", 21));
+
+// Array and total
+let marks: number[] = [60, 70, 80, 90];
+let marksTotal: number = 0;
+
+for (let m of marks) {
+    marksTotal += m;
+}
+
+console.log("Marks:", marks);
+console.log("Total Marks:", marksTotal);
+
+// Tuple example
+let studentTuple: [number, string] = [2, "Laiba"];
+console.log("Student Tuple:", studentTuple);
+
+
+// ============ Task 2 ============
+// Interface example
+
+interface User {
+    readonly id: number;
+    name: string;
+    email?: string;
+    isActive: boolean;
+}
+
+let userData: User = {
+    id: 2,
+    name: "Laiba",
+    email: "laiba@gmail.com",
+    isActive: true
+};
+
+console.log("User Data:", userData);
+
+// Function using interface
+function convertNameToUpper(user: User): string {
+    return user.name.toUpperCase();
+}
+
+console.log("Upper Name:", convertNameToUpper(userData));
+
+
+// ============ Task 3 ============
+// Type alias
+
+type ID = string | number;
+
+function displayIdInfo(id: ID): void {
+    console.log("ID =", id);
+    console.log("ID datatype =", typeof id);
+}
+
+displayIdInfo(202);
+displayIdInfo("LB-01");
+
+// Calculator function type
+type Calculator = (num1: number, num2: number) => number;
+
+let addFn: Calculator = (a, b) => a + b;
+let minusFn: Calculator = (a, b) => a - b;
+let multiplyFn: Calculator = (a, b) => a * b;
+
+console.log("Add:", addFn(6, 4));
+console.log("Subtract:", minusFn(6, 4));
+console.log("Multiply:", multiplyFn(6, 4));
+
+// Void function
+function printMessage(): void {
+    console.log("This function does not return any value");
+}
+
+printMessage();
+
+
+// ============ Task 4 ============
+// OOP concepts
+
+class Person {
+    public name: string;
+    private age: number;
+
+    constructor(name: string, age: number) {
+        this.name = name;
+        this.age = age;
+    }
+
+    getAge(): number {
+        return this.age;
+    }
+}
+
+// Student class extending Person
+class Student extends Person {
+    constructor(name: string, age: number) {
+        super(name, age);
+    }
+
+    // Overriding method
+    getAge(): number {
+        return super.getAge();
+    }
+}
+
+let std1 = new Student("Laiba", 21);
+console.log("Student Name:", std1.name);
+console.log("Student Age:", std1.getAge());
